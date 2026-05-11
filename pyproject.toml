@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kittentts-mlx-studio"
+version = "0.1.0"
+description = "A local web studio and Python library for running KittenTTS MLX models on Apple Silicon Macs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  {name = "Rajat Sadh"}
+]
+keywords = ["mlx", "tts", "text-to-speech", "apple-silicon", "kittentts"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: MacOS X",
+  "Framework :: FastAPI",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+  "aiortc>=1.10",
+  "fastapi>=0.115",
+  "mlx-audio>=0.4.3",
+  "phonemizer-fork>=3.3.2",
+  "uvicorn[standard]>=0.30",
+]
+
+[project.urls]
+Homepage = "https://github.com/rajatsadh24/kittentts-mlx-studio"
+Repository = "https://github.com/rajatsadh24/kittentts-mlx-studio"
+Issues = "https://github.com/rajatsadh24/kittentts-mlx-studio/issues"
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.27",
+  "pytest>=8.0",
+]
+
+[project.scripts]
+kittentts-mlx-studio = "kittentts_mlx_studio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+kittentts_mlx_studio = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

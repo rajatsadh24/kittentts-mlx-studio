@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KittenTTS MLX Studio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <div class="topbar">
+          <div>
+            <h1>KittenTTS MLX Studio</h1>
+            <p>Run local KittenTTS voices on Apple Silicon with MLX.</p>
+          </div>
+          <div class="status" id="status">Checking runtime...</div>
+        </div>
+
+        <form class="generator" id="generate-form">
+          <div class="field text-field">
+            <label for="text">Text</label>
+            <textarea id="text" maxlength="1200" rows="8">Hello from KittenTTS running locally on MLX.</textarea>
+            <div class="field-footer">
+              <span id="char-count">0 / 1200</span>
+              <button type="button" class="ghost" id="sample-button">Sample text</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <div class="field">
+              <label for="model">Model</label>
+              <select id="model"></select>
+            </div>
+
+            <div class="field">
+              <label for="voice">Voice</label>
+              <select id="voice"></select>
+            </div>
+
+            <div class="field">
+              <label for="speed">Speed <span id="speed-value">1.00x</span></label>
+              <input id="speed" type="range" min="0.5" max="2" value="1" step="0.05" />
+            </div>
+
+            <div class="field">
+              <label for="audio-format">Format</label>
+              <select id="audio-format">
+                <option value="wav">WAV</option>
+                <option value="flac">FLAC</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="transport-mode">Playback</label>
+              <select id="transport-mode">
+                <option value="auto">Auto smooth</option>
+                <option value="webrtc">WebRTC</option>
+                <option value="pcm">PCM stream</option>
+                <option value="file">Full file</option>
+                <option value="segment">Segments</option>
+              </select>
+            </div>
+
+            <div class="field" id="chunk-size-field">
+              <label for="chunk-size">Segment size <span id="chunk-size-value">120</span></label>
+              <input id="chunk-size" type="range" min="60" max="240" value="120" step="20" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <label class="toggle">
+              <input id="realtime" type="checkbox" checked />
+              <span id="realtime-label">Smooth playback</span>
+            </label>
+            <button type="submit" id="generate-button">Generate</button>
+            <button type="button" class="ghost" id="clear-button">Clear</button>
+          </div>
+        </form>
+
+        <section class="output" id="output" hidden>
+          <div class="output-header">
+            <h2>Output</h2>
+            <span class="transport-badge" id="transport-badge">Route: Auto</span>
+            <a id="download-link" href="#" download>Download</a>
+          </div>
+          <div class="stream-state" id="stream-state">Waiting for audio...</div>
+          <audio id="audio" controls></audio>
+          <dl class="metrics" id="metrics"></dl>
+          <div class="segments" id="segments"></div>
+        </section>
+      </section>
+
+      <aside class="runtime">
+        <h2>Runtime</h2>
+        <div id="runtime-details" class="runtime-details"></div>
+        <h2>Models</h2>
+        <div id="model-list" class="model-list"></div>
+      </aside>
+    </main>
+    <script src="/audio_queue.js?v=20260511-10"></script>
+    <script src="/pcm_player.js?v=20260511-10"></script>
+    <script src="/app.js?v=20260511-10"></script>
+  </body>
+</html>

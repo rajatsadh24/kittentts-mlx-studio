@@ -1,0 +1,9 @@
+include README.md
+include LICENSE
+include CONTRIBUTING.md
+include SECURITY.md
+include CHANGELOG.md
+include docs/REALTIME.md
+include docs/LAUNCH_CHECKLIST.md
+recursive-include src/kittentts_mlx_studio/static *
+recursive-include tests *.py *.mjs
